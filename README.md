@@ -1,10 +1,19 @@
 # FullRag-Plus
 
-A production-ready Retrieval-Augmented Generation (RAG) system combining a FastAPI Python backend with a React TypeScript frontend, backed by PostgreSQL + pgvector for semantic search.
+In retrieval-augmented generation (RAG), an answer is built from the closest passages, so a question about the whole library misses documents that never ranked.
+
+- Overview questions are answered from each document's stored summary and section headings. Asking about the whole library starts from every document in the search, and the answer says **Covered X of N documents** when some are left out.
+- A source picker limits a question to the files you select.
+- "Summarize everything" runs one pass per document, then writes one combined answer, and streams progress as documents are read.
+- Ordinary search reranks passages with a local cross-encoder, then diversifies them with maximal marginal relevance (MMR).
+- Follow-up questions are rewritten into standalone queries, and clicking a citation opens the source excerpt.
+- If a model call fails, generation tries the next configured model. OpenCode Go falls back to Groq when that key is set, and Groq tries its fallback models.
 
 **Live demo:** [rag-ui.shubhsomani.tech](https://rag-ui.shubhsomani.tech) · **API:** [rag.shubhsomani.tech](https://rag.shubhsomani.tech/health) ([interactive docs](https://rag.shubhsomani.tech/docs))
 
-Upload PDF, DOCX, HTML or Markdown files in the Library panel, then ask questions in a streaming chat with numbered citations. The UI is chat-first: History lives in the left sidebar, Sources and Library in a collapsible right panel, and you can switch between light and dark mode. Conversations are saved in your browser. Tick specific files in Sources to limit a question (`document_ids`). Overview answers show a **Covered X of N documents** badge. Click a citation to open the source excerpt in the panel.
+FastAPI Python backend, React TypeScript frontend, PostgreSQL + pgvector for semantic search.
+
+Upload PDF, DOCX, HTML or Markdown files in the Library panel, then ask questions in a streaming chat with numbered citations. The UI is chat-first: History lives in the left sidebar, Sources and Library in a collapsible right panel, and you can switch between light and dark mode. Conversations are saved in your browser.
 
 
 ## Architecture
